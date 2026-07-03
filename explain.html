@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motsekuoa High School - Digital Management System Proposal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a5f2a 0%, #0d3d1a 50%, #0a2e12 100%);
+            color: #333;
+            line-height: 1.8;
+            padding: 0;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 95, 42, 0.95) 0%, rgba(13, 61, 26, 0.9) 50%, rgba(10, 46, 18, 0.95) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.03" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(34, 139, 34, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(100, 149, 237, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(144, 238, 144, 0.2) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(34, 139, 34, 0.4);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: white;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #32CD32 0%, #228B22 50%, #90EE90 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(34, 139, 34, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(34, 139, 34, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, #1a5f2a 0%, #0d3d1a 100%);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+
+        .section-dark .section-title h2 {
+            color: white;
+        }
+
+        .section-title p {
+            font-size: 1.2em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-dark .section-title p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .section-title .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(34, 139, 34, 0.3);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #1a1a2e;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .tech-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .tech-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+
+        .tech-item .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .tech-item h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .tech-item p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9em;
+        }
+
+        .architecture-diagram {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin: 60px 0;
+        }
+
+        .arch-flow {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .arch-node {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px solid #228B22;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(34, 139, 34, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .arch-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(34, 139, 34, 0.3);
+        }
+
+        .arch-node .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .arch-node h4 {
+            color: #228B22;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .arch-node p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .arch-arrow {
+            font-size: 2em;
+            color: #228B22;
+            animation: arrowMove 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .benefit-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .benefit-content h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .benefit-content p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .security-section {
+            background: linear-gradient(135deg, #0d3d1a 0%, #0a2e12 100%);
+            padding: 100px 0;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .security-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+
+        .security-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .security-card .shield-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .security-card h4 {
+            color: white;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .security-card p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 60px auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #228B22 0%, #006400 100%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 350px;
+            margin-right: 30px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: 0;
+            margin-left: 30px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px rgba(34, 139, 34, 0.2);
+        }
+
+        .timeline-content h4 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #228B22 0%, #006400 100%);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.3em;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            background: #0a2e12;
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #32CD32;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section-title h2 {
+                font-size: 2em;
+            }
+
+            .arch-flow {
+                flex-direction: column;
+            }
+
+            .arch-arrow {
+                transform: rotate(90deg);
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-right: 0;
+                padding-left: 50px;
+            }
+
+            .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 30px;
+                margin-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Digital Transformation Proposal</div>
+            <h1>Motsekuoa<br><span>High School</span><br><span style="font-size: 0.5em; font-weight: 300; margin-top: 10px; display: block;">Digital Management System</span></h1>
+            <p>Empowering our school with cutting-edge technology for seamless administration, enhanced learning experiences, and streamlined operations.</p>
+            <div class="hero-buttons">
+                <a href="#features" class="btn btn-primary">Explore Features</a>
+                <a href="#architecture" class="btn btn-secondary">View Architecture</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </div>
+
+    <div class="section section-white" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Transform Your School Administration</h2>
+                <div class="divider"></div>
+                <p>Our comprehensive management system addresses every aspect of school operations, from student admissions to academic performance tracking.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Student Management</h3>
+                    <p>Complete student lifecycle management from enrollment to graduation. Track academic progress, attendance, and personal information in one centralized system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Admissions Portal</h3>
+                    <p>Streamlined online application process with document upload capabilities. Automated application review and acceptance workflows for efficient admissions management.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Staff Administration</h3>
+                    <p>Comprehensive staff management with role-based access control. Assign subjects, manage teaching schedules, and track staff responsibilities effortlessly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Academic Tracking</h3>
+                    <p>Advanced marks and assessment management. Record test scores, generate reports, and monitor student performance across all subjects and terms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Timetable Management</h3>
+                    <p>Automated timetable generation based on class schedules and teacher assignments. Optimize resource allocation and minimize scheduling conflicts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Secure Authentication</h3>
+                    <p>Enterprise-grade security with Firebase authentication. Role-based access ensures that users only see information relevant to their responsibilities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-dark" id="architecture">
+        <div class="container">
+            <div class="section-title">
+                <h2>System Architecture</h2>
+                <div class="divider"></div>
+                <p>Built on modern, scalable technologies designed for performance, security, and ease of maintenance.</p>
+            </div>
+
+            <div class="architecture-diagram">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #1a1a2e;">Three-Tier Architecture</h3>
+                <div class="arch-flow">
+                    <div class="arch-node">
+                        <div class="icon">🎨</div>
+                        <h4>Frontend</h4>
+                        <p>React 19 + TypeScript<br/>Vite Build Tool<br/>Firebase SDK</p>
+                    </div>
+                    <div class="arch-arrow">↔️</div>
+                    <div class="arch-node">
+                        <div class="icon">⚙️</div>
+                        <h4>Backend</h4>
+                        <p>Python FastAPI<br/>Firebase Admin<br/>Pydantic Validation</p>
+                    </div>
+                    <div class="arch-arrow">↔️</div>
+                    <div class="arch-node">
+                        <div class="icon">🗄️</div>
+                        <h4>Database</h4>
+                        <p>Google Firestore<br/>NoSQL Document DB<br/>Real-time Sync</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tech-showcase">
+                <div class="tech-item">
+                    <div class="icon">⚛️</div>
+                    <h4>React 19</h4>
+                    <p>Modern UI framework with component-based architecture</p>
+                </div>
+                <div class="tech-item">
+                    <div class="icon">🔷</div>
+                    <h4>TypeScript</h4>
+                    <p>Type-safe development for robust applications</p>
+                </div>
+                <div class="tech-item">
+                    <div class="icon">🚀</div>
+                    <h4>FastAPI</h4>
+                    <p>High-performance Python web framework</p>
+                </div>
+                <div class="tech-item">
+                    <div class="icon">🔥</div>
+                    <h4>Firebase</h4>
+                    <p>Secure authentication and real-time database</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-white">
+        <div class="container">
+            <div class="section-title">
+                <h2>Key Benefits</h2>
+                <div class="divider"></div>
+                <p>Why Motsekuoa High School needs this digital transformation</p>
+            </div>
+
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-number">01</div>
+                    <div class="benefit-content">
+                        <h4>Increased Efficiency</h4>
+                        <p>Automate repetitive tasks and reduce administrative workload by up to 60%, allowing staff to focus on educational quality.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">02</div>
+                    <div class="benefit-content">
+                        <h4>Data-Driven Decisions</h4>
+                        <p>Access real-time analytics and reports to make informed decisions about curriculum, resource allocation, and student support.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">03</div>
+                    <div class="benefit-content">
+                        <h4>Enhanced Communication</h4>
+                        <p>Improve parent-teacher communication with accessible student portals and automated progress reports.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">04</div>
+                    <div class="benefit-content">
+                        <h4>Cost Reduction</h4>
+                        <p>Eliminate paper-based processes and reduce operational costs through digital record-keeping and automated workflows.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">05</div>
+                    <div class="benefit-content">
+                        <h4>Scalability</h4>
+                        <p>Cloud-based infrastructure grows with your school, accommodating increasing student numbers without performance degradation.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">06</div>
+                    <div class="benefit-content">
+                        <h4>Compliance Ready</h4>
+                        <p>Built-in data protection and audit trails to meet educational regulatory requirements and data privacy standards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="security-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Enterprise Security</h2>
+                <div class="divider"></div>
+                <p>Your data security is our top priority with multiple layers of protection</p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card">
+                    <div class="shield-icon">🔐</div>
+                    <h4>Firebase Authentication</h4>
+                    <p>Industry-standard authentication with Google sign-in and email link verification. All communications encrypted end-to-end.</p>
+                </div>
+                <div class="security-card">
+                    <div class="shield-icon">🛡️</div>
+                    <h4>Role-Based Access</h4>
+                    <p>Granular permission system ensures users only access data relevant to their role. Admins, teachers, and students have tailored views.</p>
+                </div>
+                <div class="security-card">
+                    <div class="shield-icon">🔒</div>
+                    <h4>Secure Database</h4>
+                    <p>Google Firestore provides enterprise-grade security with automatic backups, redundancy, and compliance with major security standards.</p>
+                </div>
+                <div class="security-card">
+                    <div class="shield-icon">📝</div>
+                    <h4>Audit Trails</h4>
+                    <p>Complete logging of all system activities for accountability and compliance. Track who accessed what data and when.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-white">
+        <div class="container">
+            <div class="section-title">
+                <h2>Implementation Roadmap</h2>
+                <div class="divider"></div>
+                <p>A phased approach to ensure smooth transition and minimal disruption</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Phase 1: Setup & Configuration</h4>
+                        <p>Week 1-2: Firebase project setup, environment configuration, and initial deployment testing.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Phase 2: Staff Training</h4>
+                        <p>Week 3: Comprehensive training for administrators and teachers on system usage and best practices.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Phase 3: Data Migration</h4>
+                        <p>Week 4: Import existing student records, staff information, and subject data into the new system.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Phase 4: Pilot Launch</h4>
+                        <p>Week 5: Soft launch with select staff and students to gather feedback and make adjustments.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Phase 5: Full Deployment</h4>
+                        <p>Week 6: Complete rollout to all staff, students, and parents with ongoing support.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Phase 6: Optimization</h4>
+                        <p>Week 7-8: Monitor performance, gather user feedback, and implement improvements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your School?</h2>
+                <p>Join the future of education management with NXThighschool. Let's work together to create a more efficient, transparent, and effective learning environment for Motsekuoa High School.</p>
+                <a href="#" class="btn btn-primary" style="background: white; color: #228B22;">Schedule a Demo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Motsekuoa High School</h4>
+                    <p>A comprehensive school management system designed to modernize educational administration and improve learning outcomes.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Key Features</h4>
+                    <p>Student Management</p>
+                    <p>Admissions Portal</p>
+                    <p>Academic Tracking</p>
+                    <p>Staff Administration</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <p>React 19 & TypeScript</p>
+                    <p>Python FastAPI</p>
+                    <p>Google Firebase</p>
+                    <p>Cloud Firestore</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>For inquiries about implementation and support</p>
+                    <p style="color: #32CD32;">info@motsekuoahighschool.edu.za</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Motsekuoa High School Management System. Built with ❤️ for Excellence in Education.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
